@@ -35,7 +35,7 @@ while running:
         dy = -dy                     # bounce off top/bottom walls
 
     screen.fill((20, 20, 35))
-    pygame.draw.ellipse((Red, Green, Blue), ball)
+    pygame.draw.ellipse(screen(255, 80, 180), ball)
     pygame.display.flip()
     clock.tick(60)
 
