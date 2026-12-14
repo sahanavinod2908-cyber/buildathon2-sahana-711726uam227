@@ -42,13 +42,15 @@ def add():
 @app.route("/about")
 def about():
     return render_template("about.html")
-
+@app.route("/delete/<int:index>")
+def remove_items(index):
+    if 0 <= index < len(items):
+        items.pop(index)
+    return redirect(url_for("home"))
 
 # TODO: add your own routes here, for example:
 # @app.route("/stats")
 # def stats():
 #     return render_template("stats.html", ...)
-
-
 if __name__ == "__main__":
     app.run(debug=True, port=8000)
