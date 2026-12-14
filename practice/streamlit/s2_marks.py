@@ -17,19 +17,42 @@ st.title("📊 Marks Table")
 
 col1, col2, col3 = st.columns(3)
 maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
+import streamlit as st
 
-# TODO 1: make two more number inputs: physics in col2, chemistry in col3.
-#   Hint: copy the maths line above, then change the variable name, the column and the label.
+st.title("Marks Calculator")
 
-# TODO 2: calculate the average of the three marks.
-#   Hint: add the three variables together, then divide by 3. Store it in a variable called average.
+name = st.text_input("Student name")
 
-# TODO 3: show the average with st.metric.
-#   Hint: st.metric("Average", ...). For 1 decimal place use the f-string f"{average:.1f}".
+col1, col2, col3 = st.columns(3)
+with col1:
+    m1 = st.number_input("Subject 1", min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+with col2:
+    m2 = st.number_input("Subject 2", min_value=0.0, max_value=100.0, value=0.0, step=1.0)
+with col3:
+    m3 = st.number_input("Subject 3", min_value=0.0, max_value=100.0, value=0.0, step=1.0)
 
-# TODO 4: show a bar chart of the three marks.
-#   Hint: make a dictionary with two lists:
-#         data = {"Subject": ["Maths", "Physics", "Chemistry"], "Marks": [ ...your 3 variables... ]}
-#         then: st.bar_chart(data, x="Subject", y="Marks")
+max_per_subject = st.selectbox("Max marks per subject", [100, 50, 25], index=0)
 
-# TODO 5 (extra): if the average is 75 or more, show st.success("🏆 Distinction!").
+if st.button("Calculate"):
+    student = name.strip() if name.strip() else "Student"
+    total = m1 + m2 + m3
+    max_total = max_per_subject * 3
+    percentage = (total / max_total) * 100 if max_total > 0 else 0
+
+    if percentage >= 90:
+        grade = "A+"
+    elif percentage >= 80:
+        grade = "A"
+    elif percentage >= 70:
+        grade = "B"
+    elif percentage >= 60:
+        grade = "C"
+    elif percentage >= 40:
+        grade = "D"
+    else:
+        grade = "Needs Improvement"
+
+    st.subheader(f"Result for {student}")
+    st.metric("Total Marks", f"{total:g} / {max_total}")
+    st.metric("Percentage", f"{percentage:.2f}%")
+    st.success(f"Grade: {grade}")
