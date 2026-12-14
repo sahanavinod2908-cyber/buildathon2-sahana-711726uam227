@@ -1,13 +1,13 @@
-# 🚀 Project Name
+# 🚀 The To-Do List
 
-> **One sentence:** what does it do, and who is it for?
+> **One sentence:** Simple and organized ways to manage your task
 
-**Tool:** Flask · **Made by:** Your Name (Register No.) · **Event:** Buildathon 2
+**Tool:** Flask · **Made by:** Sahana.V (711726UAM227) · **Event:** Buildathon 2
 
 ## ✨ Features
-- Feature 1
-- Feature 2
-- Feature 3
+- adding task
+- deleting task
+- task counter
 
 ## ▶️ How to run
 ```powershell
@@ -22,7 +22,7 @@ python app.py
 ![screenshot](screenshot.png)
 
 ## 🧠 What I learned
-- ...
+- I learned to manage my task in an order
 
 ## 🔮 What I'd add next
-- ...
+- Mark Done
